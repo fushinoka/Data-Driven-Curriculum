@@ -443,6 +443,13 @@ impl Store {
         Ok(conn.query_row("SELECT EXISTS(SELECT 1 FROM dictations WHERE id = ?1)", [id], |r| r.get(0))?)
     }
 
+    pub fn attempts(&self, id: &str) -> Result<i64> {
+        let conn = self.conn.lock();
+        conn.query_row("SELECT attempts FROM dictations WHERE id = ?1", [id], |r| r.get(0))
+            .optional()?
+            .ok_or_else(|| StoreError::NotFound(id.into()))
+    }
+
     pub fn status(&self, id: &str) -> Result<DictationStatus> {
         let conn = self.conn.lock();
         status_of(&conn, id)

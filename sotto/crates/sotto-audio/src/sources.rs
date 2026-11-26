@@ -65,11 +65,17 @@ pub struct ToneSource {
     channels: u16,
     total: Option<Duration>,
     realtime: bool,
+    amplitude: f32,
 }
 
 impl ToneSource {
     pub fn new(freq: f32, sample_rate: u32, channels: u16) -> Self {
-        Self { freq, sample_rate, channels, total: None, realtime: false }
+        Self { freq, sample_rate, channels, total: None, realtime: false, amplitude: 0.3 }
+    }
+    /// 0.0 produces digital silence.
+    pub fn amplitude(mut self, amplitude: f32) -> Self {
+        self.amplitude = amplitude;
+        self
     }
     pub fn with_total(mut self, total: Duration) -> Self {
         self.total = Some(total);
@@ -86,7 +92,7 @@ impl AudioSource for ToneSource {
         let per_chunk = (self.sample_rate as u64 * CHUNK_MS / 1000) as usize;
         let total_samples = self.total.map(|t| (t.as_secs_f64() * self.sample_rate as f64) as usize);
         let mut n = 0usize;
-        let (freq, rate, channels) = (self.freq, self.sample_rate, self.channels);
+        let (freq, rate, channels, amp) = (self.freq, self.sample_rate, self.channels, self.amplitude);
         spawn_paced(sink, self.realtime, move || {
             if total_samples.is_some_and(|t| n >= t) {
                 return None;
@@ -94,7 +100,7 @@ impl AudioSource for ToneSource {
             let count = total_samples.map_or(per_chunk, |t| per_chunk.min(t - n));
             let mut samples = Vec::with_capacity(count * channels as usize);
             for i in 0..count {
-                let v = (2.0 * std::f32::consts::PI * freq * (n + i) as f32 / rate as f32).sin() * 0.3;
+                let v = (2.0 * std::f32::consts::PI * freq * (n + i) as f32 / rate as f32).sin() * amp;
                 samples.extend(std::iter::repeat_n(v, channels as usize));
             }
             n += count;
