@@ -1,0 +1,8 @@
+target/
+node_modules/
+dist/
+*.tsbuildinfo
+.vite/
+# Speech models are large binary downloads (see scripts/download-model.mjs)
+models/
+*.bin

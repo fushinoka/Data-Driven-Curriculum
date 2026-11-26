@@ -1,0 +1,10 @@
+[package]
+name = "sotto-polish"
+description = "Meaning-preserving cleanup: deterministic rule passes plus the validator every cleanup output must pass."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+sotto-api.workspace = true
+similar.workspace = true

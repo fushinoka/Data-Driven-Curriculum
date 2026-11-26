@@ -1,0 +1,51 @@
+[workspace]
+resolver = "2"
+members = [
+  "crates/sotto-api",
+  "crates/sotto-audio",
+  "crates/sotto-store",
+  "crates/sotto-polish",
+  "crates/sotto-stt",
+  # "crates/sotto-core",
+  # "crates/sotto-cli",
+  # "apps/desktop/src-tauri",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+rust-version = "1.85"
+
+[workspace.dependencies]
+sotto-api = { path = "crates/sotto-api" }
+sotto-audio = { path = "crates/sotto-audio" }
+sotto-store = { path = "crates/sotto-store" }
+sotto-polish = { path = "crates/sotto-polish" }
+sotto-stt = { path = "crates/sotto-stt" }
+sotto-core = { path = "crates/sotto-core" }
+
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+parking_lot = "0.13"
+crossbeam-channel = "0.5"
+uuid = { version = "1", features = ["v7", "serde"] }
+ts-rs = "12"
+rusqlite = { version = "0.43", features = ["bundled"] }
+hound = "3.5"
+crc32fast = "1.4"
+cpal = "0.18"
+similar = "2"
+whisper-rs = "0.16"
+tempfile = "3"
+
+[profile.dev.package."*"]
+# Dependencies (whisper.cpp in particular) are unusably slow unoptimized.
+opt-level = 3
+
+[profile.release]
+lto = "thin"
+codegen-units = 4

@@ -1,0 +1,22 @@
+[package]
+name = "sotto-audio"
+description = "Audio capture, crash-safe recording journal, resampling, VAD and WAV I/O."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+default = []
+# Real microphone capture through cpal. Off for headless tests and CI.
+capture = ["dep:cpal"]
+
+[dependencies]
+crc32fast.workspace = true
+crossbeam-channel.workspace = true
+hound.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+cpal = { workspace = true, optional = true }
+
+[dev-dependencies]
+tempfile.workspace = true

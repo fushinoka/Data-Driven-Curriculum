@@ -1,0 +1,11 @@
+[package]
+name = "sotto-api"
+description = "Shared command, event and data types. Source of truth for the generated TypeScript bindings."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+ts-rs.workspace = true

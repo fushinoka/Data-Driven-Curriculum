@@ -1,0 +1,20 @@
+[package]
+name = "sotto-stt"
+description = "Speech-to-text engine trait with a local whisper.cpp implementation."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+default = []
+whisper = ["dep:whisper-rs"]
+# GPU acceleration for whisper.cpp (pick one for your platform).
+metal = ["whisper", "whisper-rs/metal"]
+cuda = ["whisper", "whisper-rs/cuda"]
+vulkan = ["whisper", "whisper-rs/vulkan"]
+
+[dependencies]
+serde.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+whisper-rs = { workspace = true, optional = true }
