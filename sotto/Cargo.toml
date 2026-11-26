@@ -8,7 +8,7 @@ members = [
   "crates/sotto-stt",
   "crates/sotto-core",
   "crates/sotto-cli",
-  # "apps/desktop/src-tauri",
+  "apps/desktop/src-tauri",
 ]
 
 [workspace.package]

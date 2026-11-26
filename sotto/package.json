@@ -1,0 +1,24 @@
+{
+  "name": "sotto",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @sotto/desktop tauri dev",
+    "dev:web": "pnpm --filter @sotto/web dev",
+    "build": "pnpm --filter @sotto/desktop tauri build",
+    "build:web": "pnpm --filter @sotto/web build",
+    "test": "pnpm test:rust && pnpm test:web",
+    "test:rust": "cargo test --workspace --exclude sotto-desktop",
+    "test:web": "pnpm -r --if-present test",
+    "test:chaos": "SOTTO_CHAOS_ITERATIONS=50 cargo test -p sotto-core --test chaos -- --nocapture",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "bindings": "cargo test -p sotto-api && node scripts/check-bindings.mjs",
+    "model:download": "node scripts/download-model.mjs",
+    "cli": "cargo run --release -p sotto-cli --"
+  }
+}
