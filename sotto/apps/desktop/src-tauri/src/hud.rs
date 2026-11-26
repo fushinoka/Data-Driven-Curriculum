@@ -8,7 +8,7 @@ use std::time::Duration;
 
 use parking_lot::Mutex;
 use sotto_api::{DictationStatus, RecorderPhase, RecorderState};
-use tauri::{AppHandle, Manager, PhysicalPosition, WebviewUrl, WebviewWindowBuilder};
+use tauri::{AppHandle, LogicalSize, Manager, PhysicalPosition, WebviewUrl, WebviewWindowBuilder};
 
 use crate::AppState;
 
@@ -20,13 +20,21 @@ const HEIGHT: f64 = 64.0;
 pub struct HudState {
     live_id: Mutex<Option<String>>,
     hide_token: AtomicU64,
+    click_through: std::sync::atomic::AtomicBool,
 }
 
 pub fn create(app: &AppHandle) -> tauri::Result<()> {
     app.manage(HudState::default());
-    WebviewWindowBuilder::new(app, LABEL, WebviewUrl::App("index.html#/hud".into()))
+    // Linux/Windows: a transparent, click-through window. WebKitGTK may enforce
+    // a minimum height larger than the pill; the extra area stays invisible
+    // and never intercepts clicks. macOS honours the exact size.
+    let transparent = cfg!(not(target_os = "macos"));
+    let url = if transparent { "index.html#/hud?transparent=1" } else { "index.html#/hud" };
+    let builder = WebviewWindowBuilder::new(app, LABEL, WebviewUrl::App(url.into()))
         .title("Sotto")
         .inner_size(WIDTH, HEIGHT)
+        .min_inner_size(WIDTH, HEIGHT)
+        .max_inner_size(WIDTH, HEIGHT)
         .resizable(false)
         .decorations(false)
         .always_on_top(true)
@@ -35,8 +43,10 @@ pub fn create(app: &AppHandle) -> tauri::Result<()> {
         .focused(false)
         .focusable(false)
         .visible(false)
-        .shadow(false)
-        .build()?;
+        .shadow(false);
+    #[cfg(not(target_os = "macos"))]
+    let builder = builder.transparent(true);
+    builder.build()?;
     Ok(())
 }
 
@@ -62,8 +72,14 @@ pub fn on_recorder(app: &AppHandle, state: &RecorderState) {
         hud.hide_token.fetch_add(1, Ordering::SeqCst);
         let enabled = app.try_state::<AppState>().is_some_and(|s| s.core.settings().show_hud);
         if let (true, Some(w)) = (enabled, window(app)) {
-            position(app, &w);
             let _ = w.show();
+            // Click-through needs a realized native window (tao panics on Linux
+            // if it is set before the first show).
+            if !hud.click_through.swap(true, Ordering::SeqCst) {
+                let _ = w.set_ignore_cursor_events(true);
+            }
+            let _ = w.set_size(LogicalSize::new(WIDTH, HEIGHT));
+            position(app, &w);
         }
     } else if app.try_state::<AppState>().is_some_and(|s| s.core.engine().is_none()) {
         // No model yet: the dictation waits in History; don't linger.

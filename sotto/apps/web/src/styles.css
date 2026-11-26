@@ -480,6 +480,7 @@ button {
 .empty {
   display: grid;
   place-items: center;
+  align-content: center;
   text-align: center;
   gap: 8px;
   padding: 48px 24px;
@@ -932,6 +933,12 @@ html.hud-root body {
   user-select: none;
   cursor: default;
   overflow: hidden;
+}
+
+html.hud-transparent .hud {
+  height: 64px;
+  border-radius: 16px;
+  border: 1px solid rgba(247, 244, 238, 0.12);
 }
 
 .hud-text {

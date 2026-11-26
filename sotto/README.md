@@ -26,6 +26,12 @@ the core dictation loop, durable history and the dashboard.
 | Floating recording indicator, tray menu, settings | ✅ |
 | Encryption at rest, backups, retention controls | ⏳ M5 (see [ADR 0001](docs/adr/0001-milestone-1-scope.md)) |
 
+Screenshots from the real desktop app (Linux), driven by the global shortcut:
+
+| Recording (floating indicator) | Copied: polished vs. original kept | Recovered after a forced kill |
+|---|---|---|
+| ![Recording](docs/screenshots/recording-hud.png) | ![Copied](docs/screenshots/dictation-copied.png) | ![Recovered](docs/screenshots/crash-recovered.png) |
+
 ## How it fits together
 
 ```
