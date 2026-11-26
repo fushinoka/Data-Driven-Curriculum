@@ -7,7 +7,7 @@ members = [
   "crates/sotto-polish",
   "crates/sotto-stt",
   "crates/sotto-core",
-  # "crates/sotto-cli",
+  "crates/sotto-cli",
   # "apps/desktop/src-tauri",
 ]
 

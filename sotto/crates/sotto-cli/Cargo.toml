@@ -1,0 +1,25 @@
+[package]
+name = "sotto-cli"
+description = "Command-line access to the Sotto engine: dictate from a file or microphone, inspect history, run recovery."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "sotto-cli"
+path = "src/main.rs"
+
+[features]
+default = []
+metal = ["sotto-stt/metal"]
+cuda = ["sotto-stt/cuda"]
+vulkan = ["sotto-stt/vulkan"]
+
+[dependencies]
+sotto-core.workspace = true
+sotto-api.workspace = true
+sotto-audio = { workspace = true, features = ["capture"] }
+sotto-stt = { workspace = true, features = ["whisper"] }
+sotto-polish.workspace = true
+serde_json.workspace = true
+tracing-subscriber.workspace = true

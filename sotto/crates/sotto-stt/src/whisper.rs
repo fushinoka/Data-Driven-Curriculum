@@ -55,7 +55,11 @@ impl SttEngine for WhisperEngine {
         let mut params = FullParams::new(SamplingStrategy::Greedy { best_of: 1 });
         params.set_n_threads(self.threads);
         params.set_translate(false);
-        params.set_language(Some(req.language.unwrap_or("auto")));
+        // English-only models (`*.en`) cannot detect language; asking them to
+        // yields a meaningless language id.
+        let english_only = self.model_id.ends_with(".en");
+        let language = if english_only { "en" } else { req.language.unwrap_or("auto") };
+        params.set_language(Some(language));
         params.set_print_special(false);
         params.set_print_progress(false);
         params.set_print_realtime(false);
@@ -80,7 +84,11 @@ impl SttEngine for WhisperEngine {
                 no_speech_prob: seg.no_speech_probability(),
             });
         }
-        let language = whisper_rs::get_lang_str(state.full_lang_id_from_state()).map(str::to_string);
+        let language = if english_only {
+            Some("en".to_string())
+        } else {
+            whisper_rs::get_lang_str(state.full_lang_id_from_state()).map(str::to_string)
+        };
         let (text, segments) = assemble(segments);
         Ok(Transcript { text, language, segments })
     }

@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Minimal webview permissions. All file, clipboard, audio and shortcut access happens in Rust behind typed commands; the webview only invokes those commands and listens for events.",
+  "windows": ["main", "hud"],
+  "permissions": ["core:default"]
+}

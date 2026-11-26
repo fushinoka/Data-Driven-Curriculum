@@ -144,7 +144,7 @@ where
         .build_input_stream::<T, _, _>(
             config,
             move |data: &[T], _info| {
-                let samples: Vec<f32> = data.iter().map(|s| f32::from_sample(*s)).collect();
+                let samples: Vec<f32> = data.iter().map(|s| s.to_sample::<f32>()).collect();
                 sink.push(AudioChunk { samples, sample_rate, channels });
             },
             move |err| err_sink.error(format!("Microphone error: {err}")),

@@ -1,0 +1,40 @@
+[package]
+name = "sotto-desktop"
+description = "Sotto desktop shell: global shortcut, microphone, clipboard, tray and the web UI."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "sotto"
+path = "src/main.rs"
+
+[lib]
+name = "sotto_desktop_lib"
+crate-type = ["rlib"]
+
+[features]
+default = []
+# GPU acceleration for speech recognition (pick the one for your machine).
+metal = ["sotto-stt/metal"]
+cuda = ["sotto-stt/cuda"]
+vulkan = ["sotto-stt/vulkan"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+sotto-api.workspace = true
+sotto-core.workspace = true
+sotto-audio = { workspace = true, features = ["capture"] }
+sotto-stt = { workspace = true, features = ["whisper"] }
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-clipboard-manager = "2"
+tauri-plugin-single-instance = "2"
+crossbeam-channel.workspace = true
+parking_lot.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
