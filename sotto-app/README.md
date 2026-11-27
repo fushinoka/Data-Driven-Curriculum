@@ -104,7 +104,7 @@ Check: `rustc --version` (1.85+), `node --version` (20+), `pnpm --version`, `cma
 git clone https://github.com/fushinoka/data-driven-curriculum.git
 cd data-driven-curriculum
 git checkout claude/voice-dictation-master-prompt-q2v5i8
-cd sotto
+cd sotto-app
 
 pnpm install                    # JavaScript dependencies
 pnpm model:download base.en     # speech model, ~142 MB, checksum-verified
